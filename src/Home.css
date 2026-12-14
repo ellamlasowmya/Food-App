@@ -1,0 +1,145 @@
+
+.home-container {
+  background-color: #fff8e1;
+  min-height: 100vh;
+  text-align: center;
+}
+
+/* Welcome Section */
+.hero-section {
+  background: linear-gradient(
+    to right,
+    #ff9800,
+    #e65100
+  );
+  color: white;
+  padding: 70px 20px;
+}
+
+.hero-section h1 {
+  font-size: 38px;
+}
+
+.hero-section p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+
+.hero-section button {
+  background-color: white;
+  color: #e65100;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.hero-section button:hover {
+  background-color: #333;
+  color: white;
+  transform: scale(1.1);
+}
+
+/* Category Section */
+.category-title {
+  color: #e65100;
+  margin: 35px 0;
+}
+
+.home-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  padding: 20px;
+  flex-wrap: wrap;
+}
+
+/* Cards */
+.home-card {
+  width: 320px;
+  background-color: white;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 12px gray;
+  transition: 0.3s;
+}
+
+.home-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.home-card h2 {
+  color: green;
+}
+
+.home-card p {
+  color: #555;
+  line-height: 1.6;
+}
+
+.home-card button {
+  background-color: #e65100;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Card Hover */
+.home-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px gray;
+}
+
+/* Button Hover */
+.home-card button:hover {
+  background-color: darkgreen;
+  transform: scale(1.05);
+}
+
+/* Offer Section */
+.offer-section {
+  background-color: #ffcc80;
+  margin: 35px 20px;
+  padding: 30px;
+  border-radius: 15px;
+}
+
+.offer-section h1 {
+  color: #bf360c;
+}
+
+.offer-section p {
+  color: #444;
+  font-size: 17px;
+}
+
+.offer-section h2 {
+  color: darkgreen;
+}
+
+/* Footer */
+.home-footer {
+  background-color: #333;
+  color: white;
+  padding: 20px;
+  margin-top: 30px;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  .hero-section h1 {
+    font-size: 27px;
+  }
+
+  .home-card {
+    width: 100%;
+  }
+}

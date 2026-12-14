@@ -1,0 +1,77 @@
+.veg-container {
+  padding: 30px;
+  background-color: #e8f5e9;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.veg-container h1 {
+  color: darkgreen;
+  margin-bottom: 30px;
+}
+
+.veg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.veg-card {
+  background-color: white;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px gray;
+  transition: 0.3s;
+}
+
+.veg-card img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.veg-card h2 {
+  color: green;
+  font-size: 22px;
+}
+
+.veg-card p {
+  color: #555;
+  font-size: 16px;
+}
+
+.veg-card button {
+  background-color: green;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Card hover effect */
+.veg-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px gray;
+}
+
+/* Button hover effect */
+.veg-card button:hover {
+  background-color: darkgreen;
+  transform: scale(1.1);
+}
+
+/* Responsive design */
+@media (max-width: 900px) {
+  .veg-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .veg-grid {
+    grid-template-columns: 1fr;
+  }
+}
