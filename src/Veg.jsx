@@ -33,7 +33,7 @@ function Veg() {
 
   return (
     <div className="veg-container">
-      <ToastContainer position="bottom-right" autoClose={2000} />
+      <ToastContainer position="top-right" autoClose={2000} />
       <h1>Fresh Vegetables</h1>
 
       <div className="veg-grid">
