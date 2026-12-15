@@ -1,145 +1,330 @@
 
-.home-container {
-  background-color: #fff8e1;
-  min-height: 100vh;
-  text-align: center;
+/* =================================
+   INDIAN FOOD - HOME PAGE
+================================= */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-/* Welcome Section */
-.hero-section {
-  background: linear-gradient(
-    to right,
-    #ff9800,
-    #e65100
-  );
+.home-container {
+  width: 100%;
+  min-height: 100vh;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f8faf5;
+  color: #333;
+}
+
+/* =================================
+   NAVIGATION MENU
+================================= */
+
+.menu-bar {
+  width: 100%;
+  min-height: 75px;
+  background: linear-gradient(90deg, #123d25, #176b3a);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 25px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.18);
+}
+
+.menu-bar a {
   color: white;
-  padding: 70px 20px;
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 600;
+  padding: 12px 22px;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+}
+
+.menu-bar a:hover {
+  background: #f59e0b;
+  color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* =================================
+   HERO / WELCOME SECTION
+================================= */
+
+.hero-section {
+  min-height: 480px;
+  padding: 100px 25px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  background:
+    linear-gradient(
+      rgba(0, 35, 18, 0.72),
+      rgba(0, 35, 18, 0.72)
+    ),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1600")
+    center/cover no-repeat;
 }
 
 .hero-section h1 {
-  font-size: 38px;
+  color: #ffffff;
+  font-size: 52px;
+  font-weight: 800;
+  margin-bottom: 22px;
+  letter-spacing: 1px;
+  text-shadow: 2px 3px 8px rgba(0, 0, 0, 0.4);
 }
 
 .hero-section p {
-  font-size: 18px;
-  line-height: 1.6;
+  color: #f1f5e9;
+  font-size: 20px;
+  line-height: 1.8;
+  max-width: 700px;
+  margin-bottom: 30px;
 }
 
-.hero-section button {
-  background-color: white;
-  color: #e65100;
-  padding: 12px 25px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 16px;
-  transition: 0.3s;
-}
+/* Main Buttons */
 
-.hero-section button:hover {
-  background-color: #333;
+.hero-section button,
+.home-card button {
+  background: #f59e0b;
   color: white;
-  transform: scale(1.1);
+  border: none;
+  padding: 14px 30px;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: all 0.3s ease;
 }
 
-/* Category Section */
+.hero-section button:hover,
+.home-card button:hover {
+  background: #15803d;
+  transform: translateY(-4px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.25);
+}
+
+.hero-section button:active,
+.home-card button:active {
+  transform: scale(0.95);
+}
+
+/* =================================
+   FOOD CATEGORY SECTION
+================================= */
+
 .category-title {
-  color: #e65100;
-  margin: 35px 0;
+  text-align: center;
+  color: #14532d;
+  font-size: 36px;
+  margin: 55px 0 35px;
+  font-weight: 800;
 }
 
 .home-cards {
-  display: flex;
-  justify-content: center;
-  gap: 30px;
-  padding: 20px;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 35px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 10px 25px 60px;
 }
 
-/* Cards */
+/* Category Cards */
+
 .home-card {
-  width: 320px;
-  background-color: white;
+  background: #ffffff;
+  border-radius: 22px;
   padding: 20px;
-  border-radius: 15px;
-  box-shadow: 0 4px 12px gray;
-  transition: 0.3s;
+  text-align: center;
+  box-shadow: 0 5px 20px rgba(0, 70, 30, 0.12);
+  transition: all 0.35s ease;
+  overflow: hidden;
+  border: 1px solid #e5eee5;
 }
+
+.home-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 30px rgba(0, 80, 35, 0.2);
+  border-color: #86c99a;
+}
+
+/* Category Images */
 
 .home-card img {
   width: 100%;
-  height: 200px;
+  height: 260px;
   object-fit: cover;
-  border-radius: 12px;
+  border-radius: 16px;
+  transition: transform 0.4s ease;
 }
+
+.home-card:hover img {
+  transform: scale(1.04);
+}
+
+/* Category Heading */
 
 .home-card h2 {
-  color: green;
+  color: #15803d;
+  font-size: 27px;
+  margin: 22px 0 12px;
 }
+
+/* Category Description */
 
 .home-card p {
-  color: #555;
-  line-height: 1.6;
+  color: #666666;
+  font-size: 16px;
+  line-height: 1.8;
+  min-height: 85px;
+  margin-bottom: 20px;
 }
+
+/* Category Buttons */
 
 .home-card button {
-  background-color: #e65100;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.3s;
+  background: #16803d;
+  padding: 13px 27px;
 }
 
-/* Card Hover */
-.home-card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 10px 20px gray;
-}
-
-/* Button Hover */
 .home-card button:hover {
-  background-color: darkgreen;
-  transform: scale(1.05);
+  background: #f59e0b;
 }
 
-/* Offer Section */
+/* =================================
+   SPECIAL OFFERS SECTION
+================================= */
+
 .offer-section {
-  background-color: #ffcc80;
-  margin: 35px 20px;
-  padding: 30px;
-  border-radius: 15px;
+  margin: 30px 25px 60px;
+  padding: 65px 20px;
+  text-align: center;
+  border-radius: 22px;
+
+  background: linear-gradient(
+    120deg,
+    #14532d,
+    #218c4b,
+    #166534
+  );
+
+  box-shadow: 0 8px 22px rgba(0, 70, 30, 0.2);
 }
 
 .offer-section h1 {
-  color: #bf360c;
+  color: #ffdf80;
+  font-size: 38px;
+  margin-bottom: 20px;
 }
 
 .offer-section p {
-  color: #444;
-  font-size: 17px;
+  color: #ffffff;
+  font-size: 18px;
+  line-height: 1.8;
+  margin-bottom: 22px;
 }
 
 .offer-section h2 {
-  color: darkgreen;
+  color: #ffffff;
+  font-size: 27px;
+  font-weight: 700;
 }
 
-/* Footer */
+/* =================================
+   FOOTER
+================================= */
+
 .home-footer {
-  background-color: #333;
+  background: #102f20;
   color: white;
-  padding: 20px;
-  margin-top: 30px;
+  text-align: center;
+  padding: 35px 20px;
 }
 
-/* Responsive Design */
-@media (max-width: 600px) {
+.home-footer h3 {
+  color: #fbbf24;
+  font-size: 27px;
+  margin-bottom: 15px;
+}
+
+.home-footer p {
+  color: #d1e7d7;
+  font-size: 15px;
+  margin: 10px 0;
+  line-height: 1.6;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 768px) {
+
+  .menu-bar {
+    gap: 5px;
+    padding: 12px 5px;
+    flex-wrap: wrap;
+  }
+
+  .menu-bar a {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  .hero-section {
+    min-height: 400px;
+    padding: 65px 15px;
+  }
+
   .hero-section h1 {
-    font-size: 27px;
+    font-size: 35px;
+  }
+
+  .hero-section p {
+    font-size: 16px;
+  }
+
+  .category-title {
+    font-size: 29px;
+  }
+
+  .home-cards {
+    grid-template-columns: 1fr;
+    padding: 10px 20px 40px;
+  }
+
+  .home-card img {
+    height: 220px;
+  }
+
+  .offer-section h1 {
+    font-size: 29px;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .menu-bar a {
+    font-size: 12px;
+    padding: 9px 8px;
+  }
+
+  .hero-section h1 {
+    font-size: 29px;
   }
 
   .home-card {
-    width: 100%;
+    padding: 14px;
   }
 }

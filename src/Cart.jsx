@@ -1,6 +1,8 @@
 
 import { useDispatch, useSelector } from "react-redux";
 import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import "./Cart.css";
 
 import {
   removeFromCart,
@@ -12,7 +14,6 @@ import {
 function Cart() {
 
   const cartItems = useSelector((state) => state.Cart);
-
   const dispatch = useDispatch();
 
   const totalPrice = cartItems.reduce(
@@ -48,7 +49,10 @@ function Cart() {
               <div className="quantity-buttons">
 
                 <button
-                  onClick={() => dispatch(decrementQuantity(item))}
+                  onClick={() => {
+                    dispatch(decrementQuantity(item));
+                    toast.info("Quantity decreased!");
+                  }}
                   disabled={item.quantity === 1}
                 >
                   -
@@ -57,7 +61,10 @@ function Cart() {
                 <span>{item.quantity}</span>
 
                 <button
-                  onClick={() => dispatch(incrementQuantity(item))}
+                  onClick={() => {
+                    dispatch(incrementQuantity(item));
+                    toast.success("Quantity increased!");
+                  }}
                 >
                   +
                 </button>
