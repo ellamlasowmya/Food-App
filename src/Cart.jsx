@@ -10,10 +10,12 @@ import {
   decrementQuantity,
   clearCart
 } from "./CartSlice";
+import {QRCode} from "react-qr-code";
 
 function Cart() {
 
   const cartItems = useSelector((state) => state.Cart);
+  let totalAmount = cartItems.reduce( (total, item)=> total + (item.price * item.quantity), 0);
   const dispatch = useDispatch();
 
   const totalPrice = cartItems.reduce(
@@ -55,7 +57,7 @@ function Cart() {
                   }}
                   disabled={item.quantity === 1}
                 >
-                  -
+                  
                 </button>
 
                 <span>{item.quantity}</span>
@@ -102,6 +104,8 @@ function Cart() {
         </>
 
       )}
+      <h1>The total Amount {totalAmount} </h1>
+      <QRCode value = {`upi://pay?pa=sowmyaellamla@oksbi&pn=Indian Food&am=${totalAmount.toFixed(2)}&cu=INR`} />
 
     </div>
   );
