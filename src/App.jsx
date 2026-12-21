@@ -14,11 +14,13 @@ import NonVeg from './NonVeg';
 import Dessert from './Dessert';
 import Juice from './Juice';
 import AboutUs from './AboutUs';
+import Register from './Register';
 
 import { useSelector } from 'react-redux';
 import Cart from './Cart';
 
 import './App.css';
+import Login from './assets/Login';
 
 // Welcome Page
 function Welcome() {
@@ -44,6 +46,14 @@ function MainPage() {
     (total, item) => total + item.quantity,
     0
   );
+  let user = JSON.parse(localStorage.getItem("loggedInUser"));
+  let logoutLogics = () =>{
+     // Remove logged in user
+    localStorage.removeItem("loggedInUser");
+
+    // Refresh page
+    window.location.reload();
+  }
 
   return (
     <>
@@ -66,6 +76,19 @@ function MainPage() {
         <Link to="/cart">Cart ({cartCount})</Link>
 
         <Link to="/aboutus">About Us</Link>
+
+        <Link to="/register">Register</Link>
+
+        {user ? (
+                  <>
+                    <span>Welcome {user.email}</span>
+		               <button onClick={logoutLogics}>Logout</button>
+                   </>
+                ): (
+            <Link to="/login" className="nav-link">
+              <span>Login</span>
+            </Link>
+            )}
 
       </nav>
 
@@ -102,6 +125,10 @@ function App() {
           <Route path="/cart" element={<Cart />} />
 
           <Route path="/aboutus" element={<AboutUs />} />
+
+          <Route path="/register" element={<Register />} />
+
+          <Route path="/login" element={<Login />} />
 
         </Route>
 
