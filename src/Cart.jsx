@@ -14,7 +14,7 @@ import {QRCode} from "react-qr-code";
 
 function Cart() {
 
-  const cartItems = useSelector((state) => state.Cart);
+  const cartItems = useSelector((state) => state.cart);
   let totalAmount = cartItems.reduce( (total, item)=> total + (item.price * item.quantity), 0);
   const dispatch = useDispatch();
 

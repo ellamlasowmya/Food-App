@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dollar to Rupees Converter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f4f8;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            background-color: white;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 350px;
+        }
+
+        h2 {
+            color: #243b55;
+            margin-bottom: 25px;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 17px;
+        }
+
+        label {
+            display: block;
+            text-align: left;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        #rupees {
+            background-color: #e8f5e9;
+        }
+
+        p {
+            color: gray;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>Dollar to Rupees Converter</h2>
+
+        <label>Enter Dollars ($)</label>
+        <input type="number" id="dollar"
+               placeholder="Enter dollars"
+               oninput="convertCurrency()">
+
+        <label>Indian Rupees (₹)</label>
+        <input type="text" id="rupees"
+               placeholder="Converted amount"
+               readonly>
+
+        <p>Exchange rate used: 1 USD = ₹90</p>
+
+    </div>
+
+    <script>
+
+        function convertCurrency() {
+
+            let dollar = document.getElementById("dollar").value;
+
+            let exchangeRate = 90;
+
+            let rupees = dollar * exchangeRate;
+
+            document.getElementById("rupees").value =
+                dollar === "" ? "" : "₹ " + rupees.toFixed(2);
+
+        }
+
+    </script>
+
+</body>
+</html>

@@ -6,17 +6,7 @@ function Home() {
   return (
     <div className="home-container">
 
-{/* Menu Bar */}
-<nav className="menu-bar">
-  <Link to="/">Home</Link>
-  <Link to="/veg">Veg</Link>
-  <Link to="/nonveg">Non-Veg</Link>
-  <Link to="/cart">Cart</Link>
-  <Link to="/aboutus">About Us</Link>
-</nav>
-
-
-      {/* Welcome Section */}
+     {/* Welcome Section */}
       <div className="hero-section">
         <h1>Welcome to INDIAN FOOD</h1>
 

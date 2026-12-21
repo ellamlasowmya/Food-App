@@ -1,77 +1,228 @@
+
+/* Main Container */
 .nonveg-container {
-  padding: 30px;
-  background-color: #fff3e0;
+  width: 100%;
   min-height: 100vh;
+  padding: 45px 6%;
+  background: #fffaf5;
+  box-sizing: border-box;
+}
+
+/* Header Section */
+.nonveg-header {
   text-align: center;
+  margin-bottom: 45px;
 }
 
-.nonveg-container h1 {
-  color: #bf360c;
-  margin-bottom: 30px;
+.nonveg-subtitle {
+  display: inline-block;
+  color: #d35400;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 10px;
 }
 
+.nonveg-header h1 {
+  color: #38251f;
+  font-size: 38px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+.nonveg-header p {
+  color: #82736c;
+  font-size: 16px;
+  margin-top: 12px;
+}
+
+/* Food Grid */
 .nonveg-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 25px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  max-width: 1400px;
+  margin: auto;
 }
 
+/* Food Card */
 .nonveg-card {
-  background-color: white;
-  padding: 15px;
-  border-radius: 15px;
-  box-shadow: 0 4px 10px gray;
-  transition: 0.3s;
+  background: #ffffff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid #f1e8e1;
+  box-shadow: 0 5px 20px rgba(80, 45, 25, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-.nonveg-card img {
-  width: 100%;
-  height: 170px;
-  object-fit: cover;
-  border-radius: 10px;
-}
-
-.nonveg-card h2 {
-  color: #d84315;
-  font-size: 20px;
-}
-
-.nonveg-card p {
-  color: #555;
-  font-size: 16px;
-}
-
-.nonveg-card button {
-  background-color: #e64a19;
-  color: white;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-/* Card hover effect */
 .nonveg-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 8px 20px gray;
+  box-shadow: 0 12px 30px rgba(80, 45, 25, 0.15);
 }
 
-/* Button hover effect */
-.nonveg-card button:hover {
-  background-color: #bf360c;
-  transform: scale(1.1);
+/* Food Image */
+.nonveg-image {
+  width: 100%;
+  height: 210px;
+  position: relative;
+  overflow: hidden;
 }
 
-/* Responsive design */
-@media (max-width: 900px) {
+.nonveg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.nonveg-card:hover .nonveg-image img {
+  transform: scale(1.08);
+}
+
+/* Image Tag */
+.nonveg-tag {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #d35400;
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 20px;
+}
+
+/* Food Details */
+.nonveg-details {
+  padding: 20px;
+}
+
+.nonveg-details h3 {
+  font-size: 19px;
+  color: #38251f;
+  font-weight: 700;
+  margin: 0 0 10px;
+}
+
+.nonveg-description {
+  color: #82736c;
+  font-size: 13px;
+  line-height: 1.6;
+  min-height: 42px;
+  margin-bottom: 15px;
+}
+
+/* Price and Category */
+.nonveg-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 0;
+  border-top: 1px solid #f1e8e1;
+  margin-bottom: 12px;
+}
+
+.nonveg-price {
+  color: #d35400;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.nonveg-category {
+  background: #fff0e4;
+  color: #c75b1a;
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  border-radius: 20px;
+}
+
+/* Add To Cart Button */
+.nonveg-add-btn {
+  width: 100%;
+  padding: 13px 15px;
+  background: #d35400;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nonveg-add-btn:hover:not(:disabled) {
+  background: #a84300;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 12px rgba(211, 84, 0, 0.25);
+}
+
+.nonveg-add-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Already Added */
+.nonveg-added-btn,
+.nonveg-added-btn:disabled {
+  background: #299d65;
+  color: #ffffff;
+  cursor: not-allowed;
+  opacity: 0.9;
+}
+
+/* Large Tablets */
+@media (max-width: 1100px) {
   .nonveg-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
   }
 }
 
-@media (max-width: 500px) {
+/* Tablets */
+@media (max-width: 768px) {
+  .nonveg-container {
+    padding: 35px 4%;
+  }
+
+  .nonveg-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .nonveg-header h1 {
+    font-size: 30px;
+  }
+
+  .nonveg-image {
+    height: 180px;
+  }
+}
+
+/* Mobile Devices */
+@media (max-width: 480px) {
+  .nonveg-container {
+    padding: 25px 5%;
+  }
+
   .nonveg-grid {
     grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .nonveg-header h1 {
+    font-size: 27px;
+  }
+
+  .nonveg-header p {
+    font-size: 14px;
+  }
+
+  .nonveg-image {
+    height: 220px;
+  }
+
+  .nonveg-details {
+    padding: 18px;
   }
 }

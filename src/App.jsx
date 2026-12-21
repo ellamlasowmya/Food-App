@@ -1,35 +1,114 @@
-import React from 'react'
-import { BrowserRouter, Link, Route, Routes } from 'react-router-dom'
-import Home from './Home'
-import Veg from './Veg'
-import NonVeg from './NonVeg'
-import AboutUs from './AboutUs'
-import { useSelector } from 'react-redux'
-import Cart from './Cart'
+import React from 'react';
 
-function App() {
-  let cartItems=useSelector(state=>state.Cart);
+import {
+  BrowserRouter,
+  Link,
+  Route,
+  Routes,
+  Outlet
+} from 'react-router-dom';
 
-  let cartCount=cartItems.reduce(
-    (total,item)=>total+item.quantity,0);
+import Home from './Home';
+import Veg from './Veg';
+import NonVeg from './NonVeg';
+import Dessert from './Dessert';
+import Juice from './Juice';
+import AboutUs from './AboutUs';
+
+import { useSelector } from 'react-redux';
+import Cart from './Cart';
+
+import './App.css';
+
+// Welcome Page
+function Welcome() {
+  return (
+    <div className="welcome-page">
+      <h1>INDIAN FOOD</h1>
+
+      <h2>Welcome to Indian Food!!</h2>
+
+      <Link to="/home" className="start-btn">
+        Click Here
+      </Link>
+    </div>
+  );
+}
+
+// Navigation Bar
+function MainPage() {
+
+  let cartItems = useSelector((state) => state.cart) || [];
+
+  let cartCount = cartItems.reduce(
+    (total, item) => total + item.quantity,
+    0
+  );
+
   return (
     <>
-    <BrowserRouter>
-    <Link to='/home'>Home</Link>
-    <Link to='/veg'>Veg</Link>
-    <Link to='/nonveg'>Nonveg</Link>
-    <Link to='/cart'>Cart({cartCount})</Link>
-    <Link to='/aboutus'>AboutUs</Link>
-    <Routes>
-      <Route path="/"element={<Home/>}/>
-      <Route path="/home" element={<Home/>} />
-      <Route path="/veg" element={<Veg/>} />
-      <Route path="/nonveg" element={<NonVeg/>} />
-      <Route path="/cart" element={<Cart/>} />
-      <Route path="/aboutus" element={<AboutUs/>} />
-      </Routes>
-    </BrowserRouter>
+      <h1 className="heading">
+        Welcome to INDIAN FOOD!!
+      </h1>
+
+      <nav className="navbar">
+
+        <Link to="/home">Home</Link>
+
+        <Link to="/veg">Veg</Link>
+
+        <Link to="/nonveg">Non-Veg</Link>
+
+        <Link to="/dessert">Dessert</Link>
+
+        <Link to="/juice">Juice</Link>
+
+        <Link to="/cart">Cart ({cartCount})</Link>
+
+        <Link to="/aboutus">About Us</Link>
+
+      </nav>
+
+      <Outlet />
     </>
   );
 }
+
+// Main App
+function App() {
+
+  return (
+    <BrowserRouter>
+
+      <Routes>
+
+        <Route
+          path="/"
+          element={<Welcome />}
+        />
+
+        <Route element={<MainPage />}>
+
+          <Route path="/home" element={<Home />} />
+
+          <Route path="/veg" element={<Veg />} />
+
+          <Route path="/nonveg" element={<NonVeg />} />
+
+          <Route path="/dessert" element={<Dessert />} />
+
+          <Route path="/juice" element={<Juice />} />
+
+          <Route path="/cart" element={<Cart />} />
+
+          <Route path="/aboutus" element={<AboutUs />} />
+
+        </Route>
+
+      </Routes>
+
+    </BrowserRouter>
+  );
+}
+
 export default App;
