@@ -1,10 +1,13 @@
+// Import AboutUs CSS file
 import './AboutUs.css';
 
+// AboutUs Component
 function AboutUs() {
   return (
+    // Main about container
     <div className="about-container">
 
-      {/* Heading */}
+      {/* Heading Section */}
       <div className="about-header">
         <h1>INDIAN FOOD</h1>
         <h2>About Us</h2>
@@ -18,7 +21,7 @@ function AboutUs() {
         </p>
       </div>
 
-      {/* About Indian Food */}
+      {/* About Indian Cuisine */}
       <div className="about-info">
         <h2>About Indian Cuisine</h2>
 
@@ -37,9 +40,10 @@ function AboutUs() {
 
       <div className="food-categories">
 
-        {/* Veg Section */}
+        {/* Veg Food Section */}
         <div className="food-card veg-card">
 
+          {/* Veg Food Image */}
           <img
             src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=500"
             alt="Indian Veg Food"
@@ -53,6 +57,7 @@ function AboutUs() {
             traditional Indian spices.
           </p>
 
+          {/* List of Veg Items */}
           <h3>Popular Veg Items</h3>
 
           <ul>
@@ -68,9 +73,10 @@ function AboutUs() {
 
         </div>
 
-        {/* Non Veg Section */}
+        {/* Non-Veg Food Section */}
         <div className="food-card nonveg-card">
 
+          {/* Non-Veg Food Image */}
           <img
             src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500"
             alt="Indian Non Veg Food"
@@ -84,6 +90,7 @@ function AboutUs() {
             authentic Indian spices.
           </p>
 
+          {/* List of Non-Veg Items */}
           <h3>Popular Non-Veg Items</h3>
 
           <ul>
@@ -101,10 +108,11 @@ function AboutUs() {
 
       </div>
 
-      {/* Speciality */}
+      {/* Speciality Section */}
       <div className="about-special">
         <h1>Why Choose INDIAN FOOD?</h1>
 
+        {/* Special Features */}
         <div className="special-items">
           <h3>Fresh Ingredients</h3>
           <h3>Authentic Indian Taste</h3>
@@ -112,6 +120,7 @@ function AboutUs() {
           <h3>Variety of Dishes</h3>
         </div>
 
+        {/* Mission Statement */}
         <p>
           Our mission is to make every meal delicious
           and memorable. Enjoy the real taste of India!
@@ -122,4 +131,5 @@ function AboutUs() {
   );
 }
 
+// Export AboutUs component
 export default AboutUs;

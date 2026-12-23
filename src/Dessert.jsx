@@ -1,16 +1,27 @@
-
+// Import React and Redux hooks
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+
+// Import Add to Cart action
 import { addToCart } from './CartSlice';
+
+// Import Toast Notifications
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+
+// Import Dessert CSS
 import './Dessert.css';
 
+// Dessert Component
 function Dessert() {
+
+  // Initialize Redux Dispatch
   const dispatch = useDispatch();
 
+  // Get Cart Items from Redux Store
   const cartItems = useSelector((state) => state.cart) || [];
 
+  // List of Dessert Items
   const desserts = [
     { id: 1, name: 'Gulab Jamun', price: 60, image: 'https://images.unsplash.com/photo-1666190092159-3171cf0fbb12?w=500', description: 'Soft milk dumplings soaked in sugar syrup.' },
     { id: 2, name: 'Rasmalai', price: 80, image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?w=500', description: 'Creamy dessert with soft cheese balls.' },
@@ -34,6 +45,7 @@ function Dessert() {
     { id: 20, name: 'Chocolate Mousse', price: 110, image: 'https://images.unsplash.com/photo-1579954115545-a95591f28bfc?w=500', description: 'Light and creamy chocolate mousse.' }
   ];
 
+  // Add Dessert to Cart
   const handleAddToCart = (item) => {
     dispatch(addToCart(item));
     toast.success(`${item.name} added to cart!`);
@@ -42,15 +54,18 @@ function Dessert() {
   return (
     <div className="dessert-container">
 
+      {/* Dessert Heading */}
       <div className="dessert-header">
         <span className="dessert-subtitle">SWEET MOMENTS</span>
         <h1>Delicious Desserts</h1>
         <p>End your meal with something sweet and special!</p>
       </div>
 
+      {/* Display Dessert Cards */}
       <div className="dessert-grid">
         {desserts.map((item) => {
 
+          // Check Whether Dessert is Already in Cart
           const isInCart = cartItems.some(
             (cartItem) => cartItem.name === item.name
           );
@@ -58,18 +73,22 @@ function Dessert() {
           return (
             <div className="dessert-card" key={item.id}>
 
+              {/* Dessert Image */}
               <div className="dessert-image">
                 <img src={item.image} alt={item.name} />
                 <span className="dessert-tag">Sweet Treat</span>
               </div>
 
+              {/* Dessert Details */}
               <div className="dessert-details">
                 <h3>{item.name}</h3>
 
+                {/* Dessert Description */}
                 <p className="dessert-description">
                   {item.description}
                 </p>
 
+                {/* Display Price and Category */}
                 <div className="dessert-bottom">
                   <span className="dessert-price">
                     ₹{item.price}
@@ -80,6 +99,7 @@ function Dessert() {
                   </span>
                 </div>
 
+                {/* Add to Cart Button */}
                 <button
                   className={`add-btn ${isInCart ? 'added-btn' : ''}`}
                   onClick={() => handleAddToCart(item)}
@@ -94,6 +114,7 @@ function Dessert() {
         })}
       </div>
 
+      {/* Display Toast Notifications */}
       <ToastContainer
         position="top-right"
         autoClose={2000}
@@ -104,4 +125,5 @@ function Dessert() {
   );
 }
 
+// Export Dessert Component
 export default Dessert;

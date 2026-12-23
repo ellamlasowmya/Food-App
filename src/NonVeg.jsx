@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { addToCart } from './CartSlice';
@@ -6,11 +5,16 @@ import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './NonVeg.css';
 
+// NonVeg Component
 function NonVeg() {
+
+  // Get Redux dispatch function
   const dispatch = useDispatch();
 
+  // Get cart items from Redux store
   const cartItems = useSelector((state) => state.cart) || [];
 
+  // List of 20 non-vegetarian food items
   const foods = [
     { id: 1, name: 'Chicken Biryani', price: 180, image: 'https://images.unsplash.com/photo-1563379091339-03246963d96c?w=400', description: 'Aromatic rice cooked with spicy chicken.' },
     { id: 2, name: 'Mutton Biryani', price: 250, image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?w=400', description: 'Delicious traditional mutton biryani.' },
@@ -34,33 +38,41 @@ function NonVeg() {
     { id: 20, name: 'Chicken Fried Rice', price: 160, image: 'https://images.unsplash.com/photo-1555977558-2f5a35f4523b?w=400', description: 'Stir-fried rice with delicious chicken.' },
   ];
 
+  // Function to add food to the cart
   const handleAddToCart = (food) => {
     dispatch(addToCart(food));
+
+    // Show success notification
     toast.success(`${food.name} added to cart!`);
   };
 
   return (
+    // Main non-veg container
     <div className="nonveg-container">
 
-      {/* Header */}
+      {/* Header section */}
       <div className="nonveg-header">
         <span className="nonveg-subtitle">TASTY & DELICIOUS</span>
         <h1>Delicious Non-Veg Foods</h1>
         <p>Enjoy our mouth-watering non-vegetarian specials!</p>
       </div>
 
-      {/* Food Cards */}
+      {/* Display all food cards */}
       <div className="nonveg-grid">
 
+        {/* Loop through the food items */}
         {foods.map((food) => {
 
+          // Check whether the food is already in the cart
           const isInCart = cartItems.some(
             (item) => item.name === food.name
           );
 
           return (
+            // Individual food card
             <div className="nonveg-card" key={food.id}>
 
+              {/* Food image and tag */}
               <div className="nonveg-image">
                 <img src={food.image} alt={food.name} />
 
@@ -69,6 +81,7 @@ function NonVeg() {
                 </span>
               </div>
 
+              {/* Food details */}
               <div className="nonveg-details">
 
                 <h3>{food.name}</h3>
@@ -77,6 +90,7 @@ function NonVeg() {
                   {food.description}
                 </p>
 
+                {/* Food price and category */}
                 <div className="nonveg-bottom">
 
                   <span className="nonveg-price">
@@ -89,6 +103,7 @@ function NonVeg() {
 
                 </div>
 
+                {/* Add to cart button */}
                 <button
                   className={`nonveg-add-btn ${isInCart ? 'nonveg-added-btn' : ''}`}
                   onClick={() => handleAddToCart(food)}
@@ -104,6 +119,7 @@ function NonVeg() {
 
       </div>
 
+      {/* Toast notification container */}
       <ToastContainer
         position="top-right"
         autoClose={2000}
@@ -114,4 +130,5 @@ function NonVeg() {
   );
 }
 
+// Export NonVeg component
 export default NonVeg;

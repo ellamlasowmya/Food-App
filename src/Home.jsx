@@ -1,12 +1,13 @@
-
+// Import Link and CSS
 import { Link } from 'react-router-dom';
 import './Home.css';
 
+// Home Component
 function Home() {
   return (
     <div className="home-container">
 
-     {/* Welcome Section */}
+      {/* Welcome Section */}
       <div className="hero-section">
         <h1>Welcome to INDIAN FOOD</h1>
 
@@ -24,9 +25,10 @@ function Home() {
 
       <div className="home-cards">
 
-        {/* Veg Card */}
+        {/* Veg Food Card */}
         <div className="home-card">
 
+          {/* Veg Food Image */}
           <img
             src="https://images.unsplash.com/photo-1540420773420-3366772f4999?w=500"
             alt="Veg Food"
@@ -43,9 +45,10 @@ function Home() {
 
         </div>
 
-        {/* Non Veg Card */}
+        {/* Non-Veg Food Card */}
         <div className="home-card">
 
+          {/* Non-Veg Food Image */}
           <img
             src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500"
             alt="Non Veg Food"
@@ -64,7 +67,7 @@ function Home() {
 
       </div>
 
-      {/* Special Offers */}
+      {/* Special Offers Section */}
       <div className="offer-section">
 
         <h1>Special Food Offers!</h1>
@@ -78,7 +81,7 @@ function Home() {
 
       </div>
 
-      {/* Footer */}
+      {/* Footer Section */}
       <footer className="home-footer">
         <h3>Food Store</h3>
         <p>Fresh Food | Best Quality | Delicious Taste</p>
@@ -89,4 +92,5 @@ function Home() {
   );
 }
 
+// Export Home Component
 export default Home;

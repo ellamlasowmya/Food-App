@@ -5,12 +5,14 @@ import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import './Juice.css';
 
+// Juice Component
 function Juice() {
 
+  // Get dispatch function and cart items from Redux
   const dispatch = useDispatch();
-
   const cartItems = useSelector((state) => state.cart) || [];
 
+  // List of 20 juice and shake items
   const juices = [
     {
       id: 1,
@@ -154,6 +156,7 @@ function Juice() {
     }
   ];
 
+  // Function to add juice to the cart
   const handleAddToCart = (item) => {
 
     dispatch(addToCart({
@@ -161,18 +164,22 @@ function Juice() {
       quantity: 1
     }));
 
+    // Show success notification
     toast.success(`${item.name} added to cart!`);
   };
 
   return (
 
+    // Main juice container
     <div className="juice-container">
 
+      {/* Toast notification container */}
       <ToastContainer
         position="top-right"
         autoClose={2000}
       />
 
+      {/* Juice page heading */}
       <div className="juice-header">
 
         <h1>Fresh & Healthy Juices</h1>
@@ -184,18 +191,22 @@ function Juice() {
 
       </div>
 
+      {/* Display all juice cards */}
       <div className="juice-grid">
 
         {juices.map((item) => {
 
+          // Check whether the juice is already in the cart
           const isAdded = cartItems.some(
             (cartItem) => cartItem.name === item.name
           );
 
           return (
 
+            // Individual juice card
             <div className="juice-card" key={item.id}>
 
+              {/* Juice image and tag */}
               <div className="juice-image">
 
                 <img
@@ -209,12 +220,14 @@ function Juice() {
 
               </div>
 
+              {/* Juice details */}
               <div className="juice-details">
 
                 <h3>{item.name}</h3>
 
                 <p>{item.description}</p>
 
+                {/* Juice price and category */}
                 <div className="juice-bottom">
 
                   <span className="juice-price">
@@ -227,6 +240,7 @@ function Juice() {
 
                 </div>
 
+                {/* Add to cart button */}
                 <button
                   className="juice-cart-btn"
                   onClick={() => handleAddToCart(item)}
@@ -251,4 +265,5 @@ function Juice() {
 
 }
 
+// Export Juice component
 export default Juice;

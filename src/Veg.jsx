@@ -1,13 +1,17 @@
-
+// Import required libraries and files
 import { useDispatch } from 'react-redux';
 import { addToCart } from './CartSlice';
 import './Veg.css';
 import 'react-toastify/dist/ReactToastify.css';
 import { toast, ToastContainer } from 'react-toastify';
 
+// Veg Component
 function Veg() {
+
+  // Get Redux dispatch function
   const dispatch=useDispatch();
 
+  // List of 20 vegetables with price and image
   const vegetables = [
     { name: 'Tomato', price: 30, image: 'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=400' },
     { name: 'Potato', price: 25, image: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400' },
@@ -32,23 +36,37 @@ function Veg() {
   ];
 
   return (
+    // Main vegetable container
     <div className="veg-container">
+
+      {/* Toast notification container */}
       <ToastContainer position="top-right" autoClose={2000} />
+
+      {/* Page heading */}
       <h1>Fresh Vegetables</h1>
 
+      {/* Display vegetable cards */}
       <div className="veg-grid">
+
+        {/* Loop through all vegetables */}
         {vegetables.map((veg, index) => (
+          // Individual vegetable card
           <div className="veg-card" key={index}>
+
+            {/* Vegetable image */}
             <img src={veg.image} alt={veg.name} />
 
+            {/* Vegetable name */}
             <h2>{veg.name}</h2>
 
+            {/* Vegetable price */}
             <p>Price: ₹{veg.price} / kg</p>
 
+            {/* Add vegetable to cart button */}
             <button onClick={() => {dispatch(addToCart(veg));
-							toast.success(`veg ${veg.name} added to cart successfully!`);}}>  
-		addToCart
-	</button>
+                            toast.success(`veg ${veg.name} added to cart successfully!`);}}>  
+                addToCart
+            </button>
           </div>
         ))}
       </div>
@@ -56,4 +74,5 @@ function Veg() {
   );
 }
 
+// Export Veg component
 export default Veg;
